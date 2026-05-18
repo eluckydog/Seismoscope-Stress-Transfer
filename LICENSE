@@ -1,6 +1,6 @@
-MIT License
+# MIT License
 
-Copyright (c) 2026 eluckykdog
+Copyright (c) 2026 Seismoscope Stress Transfer
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+**学术引用要求（非法律约束，学术惯例）：**
+
+引用本软件时请参见 `CITATION.cff`。若本软件修改后用于产出论文，建议在正文或致谢中注明：
+"This work uses/modifies Seismoscope Stress Transfer (https://github.com/.../seismoscope-stress-transfer)".
+
+学术同行自当遵守。不守者，也只是少了那行致谢而已——同行评议时自会露馅。

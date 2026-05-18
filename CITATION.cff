@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "Seismoscope Stress Transfer"
+message: "If you use this software in a publication, please cite it as below."
+authors:
+  - given-names: "Your Name Here"
+    family-names: "Author"
+    affiliation: "OpenClaw Project"
+license: "MIT"
+repository-code: "https://github.com/your-org/seismoscope-stress-transfer"
+keywords:
+  - "coulomb stress transfer"
+  - "seismic hazard"
+  - "earthquake triggering"
+  - "stress shadow"
+  - "subduction zone"
+version: 1.4.0
+date-released: 2026-05-18
+abstract: >
+  A hybrid Coulomb stress transfer engine combining point-source 
+  double-couple tensor physics (far-field) with an empirically calibrated 
+  Okada-style model (near-field subduction thrust). Computes ΔCFS, 
+  Gutenberg-Richter statistics, seismic energy budgets, and a 
+  Bayesian hazard index for any point on Earth with M7+ catalog coverage.
