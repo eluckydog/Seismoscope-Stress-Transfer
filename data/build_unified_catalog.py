@@ -43,6 +43,7 @@ REGIONAL_GEOM = {
     'Mediterranean': (0, 45, 90),
     'China_Intraplate': (0, 70, 0),
     'Himalayas': (100, 10, 90),
+    'Caribbean': (260, 30, 90),
 }
 
 SUBDUCTION_BOXES = {

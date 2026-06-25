@@ -57,6 +57,7 @@ REGIONAL_CONSTS = {
     'Philippines-Marianas': (60, 2000, 150, 0.4),
     'Tonga-Kermadec': (100, 2000, 150, 0.2),
     'Mexico': (50, 1500, 150, 0.4),
+    'Caribbean': (20, 1200, 150, 0.3),
     'Vanuatu': (80, 1000, 150, 0.3),
     'NewGuinea-Solomon': (90, 1500, 150, 0.4),
     'Indonesia-Banda': (60, 1000, 150, 0.4),
@@ -76,6 +77,7 @@ REGION_BOXES = {
     'Philippines-Marianas': (-5, 25, 120, 150),
     'Tonga-Kermadec': (-40, -15, -180, -170),
     'Mexico': (10, 25, -110, -95),
+    'Caribbean': (10, 22, -90, -60),
     'Vanuatu': (-25, -10, 165, 175),
     'NewGuinea-Solomon': (-15, 0, 140, 165),
     'Indonesia-Banda': (-15, 5, 110, 135),
@@ -121,11 +123,10 @@ def assess_location(lat, lon, radius_km=200):
             local.append({**e, 'dist_km': d})
 
     local.sort(key=lambda x: x['year'])
-    print(f'\n1. LOCAL SEISMICITY: {len(local)} M7+ events within {radius_km} km')
+    print(f'\n1. LOCAL SEISMICITY: {len(local)} M6.5+ events within {radius_km} km')
 
-    if len(local) < 3:
-        print(f'  ⚠  Insufficient events ({len(local)} < 3) for statistical analysis')
-        # Still compute what we can
+    if len(local) < 2:
+        print(f'  ⚠  Insufficient events ({len(local)} < 2) for statistical analysis')
         for e in local:
             src = f"[{e['source'][:8]}]"
             print(f'  {e["year"]} M{e["mag"]:.1f} {src} at {e["dist_km"]:.0f} km')
@@ -163,11 +164,11 @@ def assess_location(lat, lon, radius_km=200):
 
     # M2+ annual rate (extrapolated)
     n_years = max(e['year'] for e in local) - min(e['year'] for e in local) + 1
-    # Observed M7+ rate (primary, from actual events)
-    observed_m7 = sum(1 for e in local if e['mag'] >= 7.0)
-    obs_rate_m7 = observed_m7 / n_years
-    # M8+ from local b-value + M7 rate
-    obs_rate_m8 = obs_rate_m7 * 10**(-b * 1.0) if b > 0 else obs_rate_m7 / 10
+    # Observed M6.5+ rate (primary, from actual events)
+    observed_m6 = sum(1 for e in local if e['mag'] >= 6.5)
+    obs_rate_m6 = observed_m6 / n_years
+    # M8+ from local b-value + M6.5 rate
+    obs_rate_m8 = obs_rate_m6 * 10**(-b * 1.5) if b > 0 else obs_rate_m6 / 10
     # Regional prior (area-scaled) as floor
     if best_region and best_region in REGIONAL_CONSTS:
         r_conv, r_L, r_W, r_coup = REGIONAL_CONSTS[best_region]
@@ -178,8 +179,8 @@ def assess_location(lat, lon, radius_km=200):
     else:
         r_rate_m8 = 0.005
     rate_m8 = max(obs_rate_m8, r_rate_m8 * 0.5)
-    rate_m7 = max(obs_rate_m7, rate_m8 * 10)
-    print(f'  M7+ rate: {rate_m7:.3f} / yr (recurrence ~{1/rate_m7:.0f} yr)')
+    rate_m6 = max(obs_rate_m6, rate_m8 * 10)
+    print(f'  M6.5+ rate: {rate_m6:.3f} / yr (recurrence ~{1/rate_m6:.0f} yr)')
     print(f'  M8+ rate: {rate_m8:.4f} / yr (recurrence ~{1/rate_m8:.0f} yr)')
 
     # ─── 3. Energy budget ───
@@ -228,11 +229,11 @@ def assess_location(lat, lon, radius_km=200):
         years_since = 2026 - last_m8['year']
         print(f'  Last M8+: {last_m8["year"]} M{last_m8["mag"]:.1f} ({years_since} yr ago)')
     else:
-        m7_local = [e for e in local if e['mag'] >= 7.0]
-        if m7_local:
-            last_m7 = m7_local[-1]
-            years_since = 2026 - last_m7['year']
-            print(f'  Last M7+: {last_m7["year"]} M{last_m7["mag"]:.1f} ({years_since} yr ago)')
+        m6_local = [e for e in local if e['mag'] >= 6.5]
+        if m6_local:
+            last_m6 = m6_local[-1]
+            years_since = 2026 - last_m6['year']
+            print(f'  Last M6.5+: {last_m6["year"]} M{last_m6["mag"]:.1f} ({years_since} yr ago)')
 
     # ─── 4. Stress state ───
     print(f'\n4. COULOMB STRESS STATE')
@@ -264,16 +265,16 @@ def assess_location(lat, lon, radius_km=200):
     # ─── 5. Bayesian fusion ───
     print(f'\n5. BAYESIAN HAZARD INDEX')
 
-    # Prior: Poisson probability of M≥7 in next 30 years
-    lam = rate_m7 * 30  # expected count in 30 years
+    # Prior: Poisson probability of M≥6.5 in next 30 years
+    lam = rate_m6 * 30  # expected count in 30 years
     prior_30 = 1 - math.exp(-lam)
 
     # Time-dependent adjustment: if last M8+ was long ago, hazard increases
     if m8_local:
         expected_interval = max(1 / max(rate_m8, 0.0001), 10)
         time_factor = min(3.0, years_since / expected_interval)
-    elif m7_local:
-        expected_interval = max(1 / max(rate_m7, 0.0001), 5)
+    elif m6_local:
+        expected_interval = max(1 / max(rate_m6, 0.0001), 5)
         time_factor = min(2.0, years_since / expected_interval)
     else:
         time_factor = 1.0
@@ -301,7 +302,7 @@ def assess_location(lat, lon, radius_km=200):
         hazard_index = min(100, hazard_index)
     hazard_index = max(0.1, hazard_index)
 
-    print(f'  Poisson P(M7+ in 30 yrs): {100*prior_30:.1f}%')
+    print(f'  Poisson P(M6.5+ in 30 yrs): {100*prior_30:.1f}%')
     print(f'  Stress factor:  {stress_factor:.2f}')
     print(f'  Time factor:    {time_factor:.2f}')
     print(f'  Energy factor:  {energy_factor:.2f}')
@@ -330,7 +331,8 @@ def assess_location(lat, lon, radius_km=200):
     if best_region:
         print(f'  Primary analog: {best_region}')
         analogs = {
-            'Nankai-Trough': 'Regular M8+ every 100-150 yr, pure self-loading',
+            'Caribbean': 'Strike-slip + Lesser Antilles subduction, slow loading (20mm/yr)',
+        'Nankai-Trough': 'Regular M8+ every 100-150 yr, pure self-loading',
             'Chile-Peru': 'Frequent M8+ (19 yr avg), fast convergence, triggered cascade',
             'Cascadia': 'Very rare M9+ (500+ yr), slow loading, active ETS',
             'Japan-Kuril': 'M9 in 2011 cleared most locked patches',
@@ -358,7 +360,7 @@ def assess_location(lat, lon, radius_km=200):
         'stress_sum_kPa': sum_dcfs,
         'prior_30yr_pct': 100 * prior_30,
         'region': best_region,
-        'recurrence_m7_yr': 1 / rate_m7,
+        'recurrence_m6_yr': 1 / rate_m6,
         'recurrence_m8_yr': 1 / rate_m8,
     }
 

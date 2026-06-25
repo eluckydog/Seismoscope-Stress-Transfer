@@ -3,15 +3,15 @@
 > **应力镜** — 地震应力传导观测镜。看见应力，不预知未来。
 > **Yingli Mirror** — Seismoscope for stress transfer. See the stress, don't predict the future.
 
-[原名: Seismoscope Stress Transfer]
+[原名: Seismoscope Stress Transfer] | [v2.2 · M6.5+ × Global CMT]
 
 ---
 
 ## 一句话核心洞见 · One-Line Insight
 
-**全球 M7+ 地震目录 × 点源 DC 张量物理 × 俯冲带经验校准 = 任意地点的复现性应力状态快照。不是预测，是观测。**
+**全球 M6.5+ 地震目录 × Global CMT 全量 DC 张量 × 俯冲带经验校准 = 任意地点的复现性应力状态快照。不是预测，是观测。**
 
-**A global M7+ earthquake catalog × point-source DC tensor mechanics × subduction-zone empirical calibration = a reproducible stress-state snapshot for any location on Earth. Not a prediction — an observation.**
+**A global M6.5+ earthquake catalog × Global CMT full DC tensors × subduction-zone empirical calibration = a reproducible stress-state snapshot for any location on Earth. Not a prediction — an observation.**
 
 ---
 
@@ -29,9 +29,9 @@ All data output in this repository is produced through a **human (user) + AI (ag
 
 ### 这不是地震预测 · This Is Not Earthquake Prediction
 
-应力镜是一个基于物理模型的**应力传导计算系统**，用于量化全球 M7+ 地震之间的库仑应力相互作用。它将地表任一地点（lat, lon）的历史地震目录、Gutenberg-Richter 统计、Coulomb 应力传递、板块汇聚能量预算融合为一个 **0-100 的相对危险指数**。
+应力镜是一个基于物理模型的**应力传导计算系统**，用于量化全球 M6.5+ 地震之间的库仑应力相互作用。它将地表任一地点（lat, lon）的历史地震目录、Gutenberg-Richter 统计、Coulomb 应力传递、板块汇聚能量预算融合为一个 **0-100 的相对危险指数**。
 
-Seismoscope is a physics-based **stress transfer computation system** that quantifies Coulomb stress interactions among global M7+ earthquakes. It fuses historical catalogs, Gutenberg-Richter statistics, Coulomb stress transfer, and plate convergence energy budgets into a **0–100 relative hazard index** for any surface location.
+Seismoscope is a physics-based **stress transfer computation system** that quantifies Coulomb stress interactions among global M6.5+ earthquakes. It fuses historical catalogs, Gutenberg-Richter statistics, Coulomb stress transfer, and plate convergence energy budgets into a **0–100 relative hazard index** for any surface location.
 
 核心信念：**给定相同数据和代码，任何人都应获得相同结果。这是科学复现性的要求，不是黑箱预测。**
 
@@ -75,16 +75,16 @@ Core belief: **Given the same data and code, anyone should obtain the same resul
 |:---|---:|:---|
 | 同区域 + 距离 < 300 km | v5.1 经验模型 | Okada 有限断层校准（仅俯冲逆冲） |
 | Same zone, dist < 300 km | v5.1 empirical | Okada finite-fault (subduction thrust only) |
-| 跨区域 / 距离 ≥ 300 km | 点源双力偶张量 | Aki & Richards (2002) 全空间 DC 解 |
-| Cross-zone / dist ≥ 300 km | Point-source DC tensor | Aki & Richards (2002) full-space DC |
-| 走滑 / 正断事件 | 点源双力偶张量 | King et al. (1994) Coulomb 投影 |
-| Strike-slip / normal | Point-source DC tensor | King et al. (1994) Coulomb projection |
+| 跨区域 / 距离 ≥ 300 km | **Global CMT** 点源双力偶张量 | Aki & Richards (2002) 全空间 DC 解 |
+| Cross-zone / dist ≥ 300 km | **Global CMT** pt-source DC tensor | Aki & Richards (2002) full-space DC |
+| 走滑 / 正断事件 | **Global CMT** 点源双力偶张量 | King et al. (1994) Coulomb 投影 |
+| Strike-slip / normal | **Global CMT** DC tensor | King et al. (1994) Coulomb projection |
 
 ### 贝叶斯因子 · Bayesian Factors
 
 | 因子 · Factor | 公式 · Formula | 含义 · Meaning |
 |:---|---:|:---|
-| Poisson prior | $1 - e^{-\lambda \cdot 30}$ | 30 年内 M7+ 泊松概率 / Poisson prob. of M7+ in 30 yr |
+| Poisson prior | $1 - e^{-\lambda \cdot 30}$ | 30 年内 M6.5+ 泊松概率 / Poisson prob. of M6.5+ in 30 yr |
 | 应力因子 · Stress | $1 + \Delta CFS / 500$ | +500 kPa 翻倍 / +500 kPa doubles hazard |
 | 能量因子 · Energy | $1 \pm \log_{10}(\frac{\|deficit\|}{10^{21}})$ | 赤字升高/盈余降低 / Deficit ↑ hazard ↑ |
 | 时间因子 · Time | $\frac{years\_since}{1/\lambda_{M8}}$, cap=3 | 距上次 M8+ 归一化时间 / Norm. time since last M8+ |
@@ -99,8 +99,8 @@ Core belief: **Given the same data and code, anyone should obtain the same resul
 加值计算点 (34.5°N, 138.0°E)：
 
 ```
-本地 M7+ 事件 / Local M7+ events:          10 (1707-2009)
-M7+ 复发间隔 / M7+ recurrence interval:    ~8 yr
+本地 M6.5+ 事件 / Local M6.5+ events:       10 (1707-2009)
+M6.5+ 复发间隔 / M6.5+ recurrence interval:  ~8 yr
 M8+ 复发间隔 / M8+ recurrence interval:    ~76 yr
 距上次 M8+ / Years since last M8+:         80 yr (1946 M8.3)
 能量赤字 / Energy deficit:                 +9.1 Mw (39% released)
@@ -112,27 +112,27 @@ Hazard Index:                               90.0/100
 
 ### 智利 · Peru-Chile Trench
 
-全球 75 次 M7+ 事件（1808-2025），T1 应力源 36 个，45 次触发 / 35 次阴影检测。1960 M9.5 为全球**最活跃的应力源**——在 16 个区域产生近场+远场触发。2010 M8.8 Maule 即位于 1960 破裂的阴影恢复期中。
+全球 75 次 M6.5+ 事件（1808-2025），T1 应力源 36 个，45 次触发 / 35 次阴影检测。1960 M9.5 为全球**最活跃的应力源**——在 16 个区域产生近场+远场触发。2010 M8.8 Maule 即位于 1960 破裂的阴影恢复期中。
 
-75 M7+ events (1808–2025), 36 T1 stress sources, 45 triggers / 35 shadows detected. The 1960 M9.5 is the **most active stress source globally** — generating near- + far-field triggering across 16 zones. The 2010 M8.8 Maule sits within the shadow recovery phase of the 1960 rupture.
+75 M6.5+ events (1808–2025), 36 T1 stress sources, 45 triggers / 35 shadows detected. The 1960 M9.5 is the **most active stress source globally** — generating near- + far-field triggering across 16 zones. The 2010 M8.8 Maule sits within the shadow recovery phase of the 1960 rupture.
 
 ### 美国 · Cascadia
 
 加值计算点 (44.0°N, 124.5°W)：
 
 ```
-本地 M7+ 事件 / Local M7+ events:          2 (1700 M9.0 + 1991 M7.0)
+本地 M6.5+ 事件 / Local M6.5+ events:      2 (1700 M9.0 + 1991 M7.0)
 统计分析 / Stat. reliability:                ⚠ Insufficient (need ≥3)
 ```
 
-**特征 · Character**: Cascadia 是西方仪器目录中最安静的大俯冲带之一。300 年窗口内仅 2 次 M7+ 事件，GR 统计不可靠。展示了模型的诚实边界——事件不足时不强行输出指数。Cascadia is one of the quietest major subduction zones in the instrumental era. Only 2 M7+ events in 300 years — GR statistics unreliable. Demonstrates the model's honesty boundary: it refuses to output an index when data is insufficient.
+**特征 · Character**: Cascadia 是西方仪器目录中最安静的大俯冲带之一。300 年窗口内仅 2 次事件，GR 统计不可靠。展示了模型的诚实边界——事件不足时不强行输出指数。Cascadia is one of the quietest major subduction zones in the instrumental era. Only 2 events in 300 years — GR statistics unreliable. Demonstrates the model's honesty boundary: it refuses to output an index when data is insufficient.
 
 ### 喜马拉雅 · Kathmandu 段
 
 加值计算点 (27.7°N, 85.3°E)：
 
 ```
-本地 M7+ 事件 / Local M7+ events:          5 (1833-2025)
+本地 M6.5+ 事件 / Local M6.5+ events:       5 (1833-2025)
 b-value:                                    1.00
 M8+ 复发间隔 / M8+ recurrence interval:    ~170 yr
 能量赤字 / Energy deficit:                 +9.1 Mw (6% released)
@@ -145,12 +145,12 @@ Hazard Index:                               89.9/100
 
 ### 全球应力网络 · Global Stress Network
 
-- 824 事件统一目录 (1556-2026) / 824-event unified catalog
-- 96 个 T1 应力源 (M8.0+) / 96 T1 stress sources
-- 56,550 次相互作用的全球应力网络 / 56,550-interaction global stress network
-- 104 次触发检测 (ΔCFS > +10 kPa) / 104 trigger detections
-- 76 次阴影检测 (ΔCFS < -10 kPa) / 76 shadow detections
-- 计算时间 / Computation: ~2 seconds
+- **1,583** 事件统一目录 (1556-2026, M6.5+) / 1,583-event unified catalog
+- **89** 个 T1 应力源 (M8.0+) / 89 T1 stress sources
+- **106,396** 次相互作用的全球应力网络 / 106,396-interaction global stress network
+- **203** 次触发检测 (ΔCFS > +10 kPa) / 203 trigger detections
+- **97** 次阴影检测 (ΔCFS < -10 kPa) / 97 shadow detections
+- 计算时间 / Computation: **~7 seconds** (14,923 pairs/sec)
 
 ---
 
@@ -158,12 +158,13 @@ Hazard Index:                               89.9/100
 
 | 区域 · Zone | 触发率 · Trigger rate | 主应力源 · Main stress source |
 |:---|---:|:---|
-| Chile-Peru | 0.96% | 1960 M9.5, 1868 M9.0 |
-| Cascadia | 1.44% | 1700 M9.0 |
-| Sumatra-Andaman | 0.78% | 2004 M9.1 |
-| Alaska | 0.88% | 1964 M9.2 |
-| Nankai | 0.33% | 1707 M8.9 |
-| Kamchatka-Aleutian | 0.30% | 1952 M9.0 |
+| Nankai-Trough | 1.32% | 1707 M8.9 |
+| Alaska | 1.13% | 1964 M9.2 |
+| Chile-Peru | 0.78% | 1960 M9.5, 1868 M9.0 |
+| Sumatra-Andaman | 0.61% | 2004 M9.1 |
+| Kamchatka-Aleutian | 0.47% | 1952 M9.0 |
+| Japan-Kuril | 0.33% | 1707 M8.9, 1963 M8.5 |
+| Cascadia | 0.17% | 1700 M9.0 |
 
 ---
 
@@ -188,7 +189,7 @@ print(f"Hazard Index: {result['hazard_index']:.1f}")
 ### 数据准备 · Data Preparation
 
 ```bash
-python data/build_unified_catalog.py    # 构建 824 事件统一目录 / Build 824-event unified catalog
+python data/build_unified_catalog.py    # 构建 1,583 事件统一目录 / Build 1,583-event unified catalog
 python seismoscope/global_v2_1_run.py   # 运行全球应力交互 / Compute global stress interactions
 ```
 
@@ -196,11 +197,12 @@ python seismoscope/global_v2_1_run.py   # 运行全球应力交互 / Compute glo
 
 ## 数据来源 · Data Sources
 
-| 数据 · Data | 来源 · Source | 许可 · License | 覆盖范围 · Coverage |
-|:---|---|:---|:---|
-| USGS ComCat | USGS API | Public domain | 1976+ M7+ |
-| ISC-GEM v8 | ISC | CC-BY | 1906+ M7.5+ |
-| 历史大震汇编 · Historical compilation | This repo | CC-BY | 1556-1905 |
+| 数据 · Data | 来源 · Source | 许可 · License | 覆盖范围 · Coverage | 事件数 |
+|:---|---|:---|:---|---:|
+| **Global CMT** (v2.2) | globalcmt.org | Open | 1976-2020 M6.5+ | 1,249 |
+| USGS ComCat | USGS API | Public domain | 1976+ (2021+ 补丁) | 195 |
+| ISC-GEM v8 | ISC | CC-BY | 1906+ M7.5+ | 101 |
+| 历史大震汇编 | This repo | CC-BY | 1556-1905 M7.5+ | 38 |
 
 ---
 
@@ -240,13 +242,14 @@ If you use or modify this model for a publication, we kindly ask you to cite the
 seismoscope-stress-transfer/
 ├── seismoscope/
 │   ├── __init__.py
-│   ├── local_hazard_assessment.py    # 用户入口 / Entry point
+│   ├── local_hazard_assessment.py    # 用户入口 / Entry point (v2.2, M6.5+)
 │   ├── okada_stress_tensor_v1_1.py   # 应力张量引擎 / Stress tensor engine
-│   ├── global_v2_1_run.py            # 全球应力网络 / Global stress network runner
+│   ├── global_v2_1_run.py            # 全球应力网络 (+Caribbean)
 │   ├── energy_budget_full.py         # 能量预算 / Energy budget module
 ├── data/
 │   ├── build_unified_catalog.py      # 目录构建 / Catalog builder
 │   ├── README.md                     # 数据说明 / Data guide
+├── .gitignore                        # 生成文件排除
 ├── AGENT_IDENTITY.md                 # 智能体人设 / Agent identity
 ├── AUDIT_REPORT.md                   # 联合审计报告 / Audit report
 ├── CITATION.cff                      # 引用元信息 / Citation metadata

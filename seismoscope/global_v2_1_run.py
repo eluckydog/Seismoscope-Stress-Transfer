@@ -32,6 +32,7 @@ REGION_BOXES = {
     'Philippines-Marianas': (-5, 25, 120, 150),
     'Tonga-Kermadec': (-40, -15, -180, -170),
     'Mexico': (10, 25, -110, -95),
+    'Caribbean': (10, 22, -90, -60),
     'Vanuatu': (-25, -10, 165, 175),
     'NewGuinea-Solomon': (-15, 0, 140, 165),
     'Indonesia-Banda': (-15, 5, 110, 135),
@@ -124,4 +125,4 @@ for rr in sorted(region_stats.keys(), key=lambda x: -region_stats[x]['trig']):
 # Save
 out_path = os.path.join(_PROJECT_ROOT, 'data', 'interactions_global_v2_1.json')
 json.dump(results, open(out_path, 'w', encoding='utf-8'), indent=2)
-print(f'\nSaved: {out}')
+print(f'\nSaved: {out_path}')
